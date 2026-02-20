@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    position: relative;
+    background: linear-gradient(135deg, #0a0f1e 0%, #0d1f3c 60%, #0a2a4a 100%);
+    border-radius: 20px;
+    padding: 32px 36px;
+    width: 320px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(0,180,255,0.15),
+      0 20px 60px rgba(0,0,0,0.6),
+      0 0 80px rgba(0,120,255,0.08) inset;
+  }
+
+  /* Glow top border */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00b4ff, #0066ff, #00b4ff, transparent);
+    animation: borderGlow 3s ease-in-out infinite;
+  }
+
+  /* Background grid */
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,140,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,140,255,0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  /* Orb effect */
+  .orb {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,100,255,0.12) 0%, transparent 70%);
+    top: -60px; right: -60px;
+    animation: pulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #00b4ff;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.5px;
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, #0066ff, #00b4ff);
+    border-radius: 2px;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .value-wrap {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24px;
+  }
+
+  .value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #ffffff 30%, #7ec8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: countUp 1.2s cubic-bezier(0.22,1,0.36,1) forwards;
+    display: block;
+  }
+
+  .currency {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    vertical-align: super;
+    margin-right: 4px;
+    -webkit-text-fill-color: rgba(255,255,255,0.4);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #00ff88;
+    box-shadow: 0 0 8px #00ff88;
+    animation: blink 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  .footer-text {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.5px;
+  }
+
+  .badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 600;
+    color: #00b4ff;
+    background: rgba(0,180,255,0.1);
+    border: 1px solid rgba(0,180,255,0.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* Shimmer line */
+  .shimmer {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,0.03),
+      transparent
+    );
+    animation: shimmer 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  @keyframes borderGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    60%, 100% { left: 150%; }
+  }
+
+  @keyframes countUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="orb"></div>
+  <div class="shimmer"></div>
+
+  <div class="label">Ventas</div>
+  <div class="title">BI_VTAS — Dinámica</div>
+  <div class="divider"></div>
+
+  <div class="value-wrap">
+    <span class="currency">$</span>
+    <span class="value" id="val">0</span>
+  </div>
+
+  <div class="footer">
+    <div class="dot"></div>
+    <span class="footer-text">Actualizado en tiempo real</span>
+    <span class="badge">LIVE</span>
+  </div>
+</div>
+
+<script>
+  // Lee el valor desde la URL ?valor=XXXXXXX
+  var params = new URLSearchParams(window.location.search);
+  var raw = params.get('valor') ?? 4728500;
+
+  var num = parseFloat(String(raw).replace(/[^0-9.]/g, '')) || 0;
+  var el  = document.getElementById('val');
+  var start = 0, duration = 1200, startTime = null;
+
+  function format(n) {
+    return n >= 1e6
+      ? (n / 1e6).toFixed(2) + 'M'
+      : n >= 1e3
+      ? (n / 1e3).toFixed(1) + 'K'
+      : n.toLocaleString('es-PA', { maximumFractionDigits: 0 });
+  }
+
+  function animate(ts) {
+    if (!startTime) startTime = ts;
+    var progress = Math.min((ts - startTime) / duration, 1);
+    var ease = 1 - Math.pow(1 - progress, 4);
+    el.textContent = format(Math.floor(ease * num));
+    if (progress < 1) requestAnimationFrame(animate);
+    else el.textContent = format(num);
+  }
+
+  requestAnimationFrame(animate);
+</script>
+</body>
+</html>
